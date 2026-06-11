@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQ HOME — Премиальный клининг в Астане</title>
+<meta name="description" content="Премиальная уборка квартир, домов и офисов в Астане. Гостиничный стандарт чистоты, проверенные специалисты, фиксированная смета.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --porcelain:#F6F7F6;
+  --white:#FFFFFF;
+  --ink:#15211E;
+  --ink-soft:#3D4B46;
+  --emerald:#1D5C4C;
+  --emerald-deep:#123F34;
+  --sage:#A8C3B8;
+  --mist:#E8EEEB;
+  --line:#E1E7E4;
+  --radius:18px;
+  --shadow-soft:0 18px 50px -18px rgba(21,33,30,.18);
+  --shadow-card:0 10px 34px -14px rgba(21,33,30,.14);
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:var(--porcelain);
+  color:var(--ink);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:4px}
+
+h1,h2,h3,.display{font-family:'Prata',serif;font-weight:400;line-height:1.18}
+
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--emerald);
+}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--emerald)}
+
+.section{padding:110px 0}
+.section-head{max-width:640px;margin-bottom:56px}
+.section-head h2{font-size:clamp(30px,4vw,44px);margin-top:18px}
+.section-head p{margin-top:16px;color:var(--ink-soft);font-size:17px}
+
+/* ---------- Header ---------- */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:100;
+  transition:background .35s var(--ease), box-shadow .35s var(--ease);
+}
+.header.scrolled{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:80px;
+}
+.logo{font-family:'Prata',serif;font-size:22px;letter-spacing:.04em}
+.logo span{color:var(--emerald)}
+.nav{display:flex;gap:34px}
+.nav a{
+  font-size:14px;font-weight:600;color:var(--ink-soft);
+  transition:color .25s;
+}
+.nav a:hover{color:var(--emerald)}
+.header-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ink);color:#fff;
+  padding:12px 24px;border-radius:999px;
+  font-size:14px;font-weight:600;
+  transition:background .3s var(--ease), transform .3s var(--ease);
+}
+.header-cta:hover{background:var(--emerald);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;padding:10px}
+.burger span{width:24px;height:2px;background:var(--ink);transition:.3s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;align-items:center;
+  padding:140px 0 90px;
+  overflow:hidden;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, var(--mist) 0%, transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, #EDF2EF 0%, transparent 55%),
+    var(--porcelain);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;
+}
+.hero h1{
+  font-size:clamp(38px,5.4vw,64px);
+  letter-spacing:-.01em;
+  margin:22px 0 26px;
+}
+.hero h1 em{font-style:normal;color:var(--emerald);position:relative;white-space:nowrap}
+.hero-sub{
+  font-size:18px;color:var(--ink-soft);max-width:480px;margin-bottom:40px;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--emerald);color:#fff;
+  padding:18px 34px;border-radius:999px;
+  font-size:15px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 14px 30px -12px rgba(29,92,76,.55);
+  transition:background .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.btn-primary:hover{background:var(--emerald-deep);transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(18,63,52,.6)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:18px 28px;border-radius:999px;
+  font-size:15px;font-weight:600;color:var(--ink);
+  border:1px solid var(--line);background:var(--white);
+  transition:border-color .3s, transform .3s var(--ease);
+}
+.btn-ghost:hover{border-color:var(--sage);transform:translateY(-2px)}
+.hero-trust{
+  display:flex;gap:36px;margin-top:54px;flex-wrap:wrap;
+}
+.trust-item strong{
+  font-family:'Prata',serif;font-size:28px;display:block;color:var(--ink);
+}
+.trust-item span{font-size:13px;color:var(--ink-soft)}
+
+/* Hero visual: porcelain panel with wipe reveal */
+.hero-visual{position:relative}
+.hero-panel{
+  position:relative;
+  border-radius:28px;
+  background:linear-gradient(160deg,#FFFFFF 0%,#EFF4F1 55%,#E2EBE6 100%);
+  box-shadow:var(--shadow-soft);
+  aspect-ratio:4/4.6;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.9);
+}
+.hero-panel svg{position:absolute;inset:0;width:100%;height:100%}
+/* frosted layer that gets wiped away */
+.frost{
+  position:absolute;inset:0;z-index:3;
+  backdrop-filter:blur(14px) saturate(.8);
+  background:rgba(244,247,245,.45);
+  clip-path:inset(0 0 0 0);
+}
+.squeegee{
+  position:absolute;top:-6%;bottom:-6%;left:0;width:10px;z-index:4;
+  background:linear-gradient(180deg,transparent,rgba(29,92,76,.85),transparent);
+  border-radius:99px;
+  filter:blur(.4px);
+  opacity:0;
+}
+.hero-panel.wipe .frost{animation:wipe 2.1s var(--ease) .5s forwards}
+.hero-panel.wipe .squeegee{animation:squeegee 2.1s var(--ease) .5s forwards}
+@keyframes wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 101%)}}
+@keyframes squeegee{
+  0%{left:-4%;opacity:0}
+  8%{opacity:1}
+  92%{opacity:1}
+  100%{left:102%;opacity:0}
+}
+.hero-card{
+  position:absolute;z-index:5;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 20px;
+  box-shadow:var(--shadow-card);
+  display:flex;align-items:center;gap:14px;
+  opacity:0;transform:translateY(14px);
+  animation:cardIn .8s var(--ease) forwards;
+}
+.hero-card .dot{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--mist);color:var(--emerald);
+}
+.hero-card b{font-size:14px;display:block}
+.hero-card small{font-size:12px;color:var(--ink-soft)}
+.hero-card.c1{top:9%;right:-7%;animation-delay:2.3s}
+.hero-card.c2{bottom:11%;left:-9%;animation-delay:2.6s}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+
+/* ---------- Services ---------- */
+.services{background:var(--white)}
+.services-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.service-card{
+  position:relative;
+  background:var(--porcelain);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:34px 28px 30px;
+  overflow:hidden;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+}
+.service-card::after{ /* gleam */
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:skewX(-18deg);
+  transition:left .7s var(--ease);
+  pointer-events:none;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-card);background:var(--white)}
+.service-card:hover::after{left:130%}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--white);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--emerald);
+  margin-bottom:22px;
+}
+.service-card:hover .service-icon{background:var(--mist)}
+.service-card h3{font-size:20px;margin-bottom:10px}
+.service-card p{font-size:14px;color:var(--ink-soft);margin-bottom:18px}
+.service-card .price-from{
+  font-size:13px;font-weight:700;color:var(--emerald);letter-spacing:.05em;
+}
+
+/* ---------- Standards ---------- */
+.standards{background:var(--ink);color:#EFF3F1;position:relative;overflow:hidden}
+.standards::before{
+  content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(168,195,184,.14),transparent 70%);
+  top:-180px;right:-120px;
+}
+.standards .eyebrow{color:var(--sage)}
+.standards .eyebrow::before{background:var(--sage)}
+.standards h2{color:#fff}
+.standards .section-head p{color:#B9C6C0}
+.standards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.standard-item{
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  background:rgba(255,255,255,.03);
+  transition:background .35s var(--ease), border-color .35s var(--ease);
+}
+.standard-item:hover{background:rgba(255,255,255,.06);border-color:rgba(168,195,184,.45)}
+.standard-item h3{font-size:19px;color:#fff;margin:18px 0 10px}
+.standard-item p{font-size:14px;color:#AFBDB7}
+.standard-icon{color:var(--sage)}
+
+/* ---------- Process ---------- */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+.process-step{
+  position:relative;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:64px 26px 30px;
+}
+.process-step::before{
+  counter-increment:step;
+  content:"0" counter(step);
+  position:absolute;top:22px;left:26px;
+  font-family:'Prata',serif;font-size:30px;color:var(--sage);
+}
+.process-step h3{font-size:18px;margin-bottom:10px}
+.process-step p{font-size:14px;color:var(--ink-soft)}
+
+/* ---------- Calculator ---------- */
+.calc{background:var(--white)}
+.calc-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--line);
+}
+.calc-form{padding:52px;background:var(--white)}
+.calc-form h2{font-size:clamp(26px,3vw,34px);margin:16px 0 34px}
+.calc-label{
+  display:block;font-size:13px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);margin:28px 0 14px;
+}
+.calc-types{display:flex;gap:10px;flex-wrap:wrap}
+.calc-type{
+  padding:12px 20px;border-radius:999px;
+  border:1px solid var(--line);background:var(--porcelain);
+  font-size:14px;font-weight:600;color:var(--ink-soft);
+  transition:.25s var(--ease);
+}
+.calc-type.active{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.calc-type:not(.active):hover{border-color:var(--sage)}
+.range-row{display:flex;align-items:center;gap:20px}
+input[type=range]{
+  flex:1;appearance:none;height:4px;border-radius:99px;
+  background:linear-gradient(to right,var(--emerald) var(--fill,30%),var(--mist) var(--fill,30%));
+  outline-offset:6px;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:2px solid var(--emerald);
+  box-shadow:0 4px 12px rgba(29,92,76,.35);cursor:grab;
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;
+  background:#fff;border:2px solid var(--emerald);cursor:grab;
+}
+.area-value{
+  font-family:'Prata',serif;font-size:26px;min-width:96px;text-align:right;
+}
+.calc-result{
+  background:linear-gradient(165deg,var(--emerald) 0%,var(--emerald-deep) 100%);
+  color:#fff;padding:52px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.calc-result::before{
+  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.14);
+  right:-130px;top:-130px;
+}
+.calc-result::after{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.1);
+  right:-60px;top:-60px;
+}
+.calc-result .label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#BFD6CD}
+.calc-price{
+  font-family:'Prata',serif;font-size:clamp(40px,4.6vw,58px);
+  margin:14px 0 6px;line-height:1.05;
+}
+.calc-note{font-size:13px;color:#BFD6CD;margin-bottom:34px}
+.calc-result .btn-ghost{
+  align-self:flex-start;background:#fff;border-color:#fff;color:var(--emerald-deep);
+}
+.calc-result .btn-ghost:hover{transform:translateY(-2px)}
+
+/* ---------- Reviews ---------- */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 30px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.review-stars{color:var(--emerald);letter-spacing:3px;font-size:15px}
+.review-card p{font-size:15px;color:var(--ink-soft);flex:1}
+.review-author{display:flex;align-items:center;gap:14px}
+.review-avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--mist);color:var(--emerald);
+  display:grid;place-items:center;
+  font-weight:700;font-size:15px;
+}
+.review-author b{font-size:14px;display:block}
+.review-author small{font-size:12px;color:var(--ink-soft)}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--white)}
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start;
+}
+.contact-info h2{font-size:clamp(28px,3.4vw,40px);margin:18px 0 20px}
+.contact-info>p{color:var(--ink-soft);margin-bottom:36px;max-width:420px}
+.contact-line{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+.contact-line .dot{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  background:var(--mist);color:var(--emerald);display:grid;place-items:center;
+}
+.contact-line b{font-size:15px;display:block}
+.contact-line span{font-size:14px;color:var(--ink-soft)}
+.contact-line a:hover{color:var(--emerald)}
+.form{
+  background:var(--porcelain);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:44px;
+}
+.form h3{font-size:22px;margin-bottom:8px}
+.form>p{font-size:14px;color:var(--ink-soft);margin-bottom:28px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field input,.field select,.field textarea{
+  width:100%;padding:15px 18px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--white);font:inherit;font-size:15px;color:var(--ink);
+  transition:border-color .25s, box-shadow .25s;
+}
+.field textarea{resize:vertical;min-height:96px}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--emerald);
+  box-shadow:0 0 0 3px rgba(29,92,76,.12);
+}
+.field.error input,.field.error select{border-color:#C0473B;box-shadow:0 0 0 3px rgba(192,71,59,.1)}
+.field .err-msg{display:none;font-size:12.5px;color:#C0473B;margin-top:6px}
+.field.error .err-msg{display:block}
+.form .btn-primary{width:100%;justify-content:center;margin-top:6px}
+.form-success{
+  display:none;text-align:center;padding:40px 10px;
+}
+.form-success.show{display:block}
+.form-success .check{
+  width:64px;height:64px;border-radius:50%;
+  background:var(--mist);color:var(--emerald);
+  display:grid;place-items:center;margin:0 auto 20px;
+}
+.form-success h3{margin-bottom:10px}
+.form-success p{font-size:14px;color:var(--ink-soft)}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--ink);color:#9DABA5;padding:60px 0 36px}
+.footer-grid{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:40px;
+  flex-wrap:wrap;margin-bottom:44px;
+}
+.footer .logo{color:#fff}
+.footer-nav{display:flex;gap:28px;flex-wrap:wrap}
+.footer-nav a{font-size:14px;transition:color .25s}
+.footer-nav a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);
+  padding-top:28px;font-size:13px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease), transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}
+.reveal-d2{transition-delay:.16s}
+.reveal-d3{transition-delay:.24s}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .standards-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-visual{max-width:520px;margin:0 auto}
+  .hero-card.c1{right:0}
+  .hero-card.c2{left:0}
+}
+@media(max-width:820px){
+  .section{padding:80px 0}
+  .nav,.header-cta{display:none}
+  .burger{display:flex}
+  .nav.mobile-open{
+    display:flex;position:fixed;inset:80px 0 auto 0;
+    flex-direction:column;gap:0;
+    background:#fff;box-shadow:var(--shadow-soft);
+    padding:14px 24px 22px;z-index:99;
+  }
+  .nav.mobile-open a{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+  .nav.mobile-open a:last-child{border-bottom:none}
+  .calc-wrap,.contact-wrap{grid-template-columns:1fr}
+  .calc-form,.calc-result{padding:38px 28px}
+  .reviews-grid{grid-template-columns:1fr}
+  .form{padding:32px 24px}
+}
+@media(max-width:560px){
+  .services-grid,.process-grid,.standards-grid{grid-template-columns:1fr}
+  .hero{padding-top:118px}
+  .hero-trust{gap:24px}
+  .hero-card{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .frost{display:none}
+  .reveal{opacity:1;transform:none}
+  .hero-card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======== HEADER ======== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">AQ<span>&nbsp;HOME</span></a>
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#standards">Стандарты</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#calc">Стоимость</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="header-cta">Оставить заявку</a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ======== HERO ======== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Премиальный клининг · Астана</span>
+      <h1>Чистота, которую <em>чувствуешь</em> с порога</h1>
+      <p class="hero-sub">Уборка квартир, резиденций и офисов по гостиничному стандарту. Проверенные специалисты, профессиональная химия премиум-класса и фиксированная смета — без сюрпризов.</p>
+      <div class="hero-actions">
+        <a href="#calc" class="btn-primary">
+          Рассчитать стоимость
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://wa.me/77001234567" class="btn-ghost" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.4-.5c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.8a12 12 0 0 0 4.6 4.3c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.2z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><strong>6 лет</strong><span>работаем в Астане</span></div>
+        <div class="trust-item"><strong>4 800+</strong><span>выполненных уборок</span></div>
+        <div class="trust-item"><strong>4.9 / 5</strong><span>средняя оценка клиентов</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-panel" id="heroPanel">
+        <!-- стилизованный интерьер -->
+        <svg viewBox="0 0 400 460" aria-hidden="true">
+          <rect x="0" y="300" width="400" height="160" fill="#DCE6E1"/>
+          <rect x="40" y="80" width="120" height="200" rx="4" fill="#F3F7F5" stroke="#CBD9D2"/>
+          <rect x="52" y="92" width="96" height="80" fill="#E3EDE8"/>
+          <rect x="52" y="184" width="96" height="84" fill="#EAF1ED"/>
+          <rect x="210" y="200" width="150" height="14" rx="7" fill="#1D5C4C" opacity=".85"/>
+          <rect x="225" y="214" width="8" height="86" fill="#37524A"/>
+          <rect x="340" y="214" width="8" height="86" fill="#37524A"/>
+          <ellipse cx="285" cy="312" rx="92" ry="10" fill="#C9D7D0" opacity=".7"/>
+          <circle cx="120" cy="345" r="26" fill="#fff" stroke="#CBD9D2"/>
+          <path d="M108 345c4-10 20-10 24 0" stroke="#1D5C4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <rect x="250" y="120" width="70" height="50" rx="3" fill="#fff" stroke="#CBD9D2"/>
+          <path d="M258 152l14-16 12 12 10-8 14 12" stroke="#A8C3B8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="310" cy="62" r="20" fill="#EAF1ED"/>
+          <circle cx="80" cy="40" r="3" fill="#A8C3B8"/>
+          <circle cx="356" cy="160" r="3" fill="#A8C3B8"/>
+          <circle cx="190" cy="60" r="2.4" fill="#CBD9D2"/>
+        </svg>
+        <div class="frost" aria-hidden="true"></div>
+        <div class="squeegee" aria-hidden="true"></div>
+      </div>
+      <div class="hero-card c1">
+        <div class="dot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <div><b>Чек-лист из 54 пунктов</b><small>контроль качества после уборки</small></div>
+      </div>
+      <div class="hero-card c2">
+        <div class="dot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div><b>Страхование имущества</b><small>ответственность до 5 млн ₸</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== SERVICES ======== -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Услуги</span>
+      <h2>Сервис уровня пятизвёздочного отеля — у вас дома</h2>
+      <p>Каждый формат уборки — это отлаженный регламент, своя команда и свой чек-лист качества.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        </div>
+        <h3>Поддерживающая уборка</h3>
+        <p>Регулярный уход за квартирой или домом: пыль, полы, санузлы, кухня — всё сияет каждую неделю.</p>
+        <span class="price-from">от 600 ₸/м²</span>
+      </article>
+      <article class="service-card reveal reveal-d1">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/><circle cx="12" cy="12" r="3.4"/></svg>
+        </div>
+        <h3>Генеральная уборка</h3>
+        <p>Глубокая чистка каждой поверхности: внутри шкафов, за мебелью, окна, фасады кухни, швы плитки.</p>
+        <span class="price-from">от 900 ₸/м²</span>
+      </article>
+      <article class="service-card reveal reveal-d2">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 1 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.4-.6-.6-2.4 2.4-2.4z"/></svg>
+        </div>
+        <h3>Уборка после ремонта</h3>
+        <p>Удаляем строительную пыль, следы краски и клея, отмываем стеклопакеты и сдаём объект «под ключ».</p>
+        <span class="price-from">от 1 200 ₸/м²</span>
+      </article>
+      <article class="service-card reveal reveal-d3">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        </div>
+        <h3>Офисы и коммерция</h3>
+        <p>Ежедневный и комплексный клининг бизнес-центров, бутиков, клиник и шоурумов по договору SLA.</p>
+        <span class="price-from">смета за 1 час</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STANDARDS ======== -->
+<section class="section standards" id="standards">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Стандарты AQ HOME</span>
+      <h2>Почему нас рекомендуют, не задумываясь</h2>
+      <p>Премиум — это не цена, а предсказуемость результата. Вот на чём он держится.</p>
+    </div>
+    <div class="standards-grid">
+      <div class="standard-item reveal">
+        <svg class="standard-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <h3>Постоянная команда</h3>
+        <p>К вам приезжают одни и те же специалисты. Каждый прошёл проверку службы безопасности и обучение по нашему регламенту.</p>
+      </div>
+      <div class="standard-item reveal reveal-d1">
+        <svg class="standard-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4c2 1 3 2.6 3 5v9H5v-9c0-2.4 1-4 3-5l1-4z"/><path d="M9 14h6"/></svg>
+        <h3>Химия премиум-класса</h3>
+        <p>Используем сертифицированные европейские средства: безопасны для детей, животных и капризных поверхностей — мрамора, латуни, дерева.</p>
+      </div>
+      <div class="standard-item reveal reveal-d2">
+        <svg class="standard-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Страховка до 5 млн ₸</h3>
+        <p>Ответственность за имущество застрахована. Договор и закрывающие документы — по умолчанию, а не по запросу.</p>
+      </div>
+      <div class="standard-item reveal">
+        <svg class="standard-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <h3>Чек-лист из 54 пунктов</h3>
+        <p>Менеджер качества принимает работу по фирменному чек-листу. Что-то не так — переделываем бесплатно в течение 24 часов.</p>
+      </div>
+      <div class="standard-item reveal reveal-d1">
+        <svg class="standard-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h3>Точно вовремя</h3>
+        <p>Приезжаем в согласованный слот с точностью до 15 минут. Опоздали — скидка 10% на текущую уборку.</p>
+      </div>
+      <div class="standard-item reveal reveal-d2">
+        <svg class="standard-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        <h3>Фиксированная смета</h3>
+        <p>Стоимость согласовываем до начала работ и не меняем её в процессе. Оплата — картой, переводом или по счёту.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PROCESS ======== -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Как мы работаем</span>
+      <h2>От заявки до сияющего дома — четыре шага</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <h3>Заявка и смета</h3>
+        <p>Вы оставляете заявку — менеджер уточняет детали и присылает точную смету в течение часа.</p>
+      </div>
+      <div class="process-step reveal reveal-d1">
+        <h3>Удобный слот</h3>
+        <p>Выбираете дату и время, включая вечер и выходные. Подтверждаем визит накануне.</p>
+      </div>
+      <div class="process-step reveal reveal-d2">
+        <h3>Уборка по регламенту</h3>
+        <p>Команда приезжает со своим инвентарём и химией и работает по чек-листу вашего тарифа.</p>
+      </div>
+      <div class="process-step reveal reveal-d3">
+        <h3>Приёмка качества</h3>
+        <p>Принимаете результат лично или по фотоотчёту. Оплата — только после вашего «всё идеально».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CALCULATOR ======== -->
+<section class="section calc" id="calc">
+  <div class="container">
+    <div class="calc-wrap reveal">
+      <div class="calc-form">
+        <span class="eyebrow">Калькулятор</span>
+        <h2>Узнайте стоимость за 10 секунд</h2>
+
+        <span class="calc-label">Тип уборки</span>
+        <div class="calc-types" role="group" aria-label="Тип уборки">
+          <button class="calc-type active" data-rate="600">Поддерживающая</button>
+          <button class="calc-type" data-rate="900">Генеральная</button>
+          <button class="calc-type" data-rate="1200">После ремонта</button>
+        </div>
+
+        <span class="calc-label">Площадь помещения</span>
+        <div class="range-row">
+          <input type="range" id="areaRange" min="30" max="300" step="5" value="75" aria-label="Площадь в квадратных метрах">
+          <span class="area-value"><span id="areaValue">75</span> м²</span>
+        </div>
+      </div>
+      <div class="calc-result">
+        <span class="label">Предварительная стоимость</span>
+        <div class="calc-price" id="calcPrice">45 000 ₸</div>
+        <p class="calc-note">Точная смета — после короткого звонка менеджера. Минимальный заказ — 25 000 ₸.</p>
+        <a href="#contact" class="btn-ghost">Зафиксировать цену</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== REVIEWS ======== -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Что говорят клиенты в Астане</h2>
+    </div>
+    <div class="reviews-grid">
+      <article class="review-card reveal">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Заказывали генеральную уборку перед приездом родителей. Девушки отмыли даже то, о чём я забыла попросить. Квартира пахнет как номер в Ritz — теперь только AQ HOME.»</p>
+        <div class="review-author">
+          <div class="review-avatar">АС</div>
+          <div><b>Айгерим С.</b><small>ЖК «Хайвил», Есиль</small></div>
+        </div>
+      </article>
+      <article class="review-card reveal reveal-d1">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«После ремонта в таунхаусе была строительная пыль везде. Команда из четырёх человек справилась за день, сдали по чек-листу, окна — идеальные. Смета не изменилась ни на тенге.»</p>
+        <div class="review-author">
+          <div class="review-avatar">ДК</div>
+          <div><b>Дмитрий К.</b><small>коттеджный городок «Жайлы»</small></div>
+        </div>
+      </article>
+      <article class="review-card reveal reveal-d2">
+        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+        <p>«Обслуживают наш шоурум три раза в неделю уже второй год. Приезжают минута в минуту, всегда одна и та же команда. Для бизнеса это редкость и большая ценность.»</p>
+        <div class="review-author">
+          <div class="review-avatar">МТ</div>
+          <div><b>Мадина Т.</b><small>владелица шоурума, левый берег</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CONTACT ======== -->
+<section class="section contact" id="contact">
+  <div class="container contact-wrap">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Контакты</span>
+      <h2>Оставьте заявку — перезвоним в течение 15 минут</h2>
+      <p>Работаем ежедневно с 8:00 до 22:00 по всей Астане: Есиль, Алматы, Сарыарка, Байконур и пригороды.</p>
+      <div class="contact-line">
+        <div class="dot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>
+        </div>
+        <div><b><a href="tel:+77001234567">+7 (700) 123-45-67</a></b><span>звонок или WhatsApp</span></div>
+      </div>
+      <div class="contact-line">
+        <div class="dot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div><b>Астана, пр. Мангилик Ел, 55/22</b><span>офис 304, БЦ «EXPO Plaza»</span></div>
+      </div>
+      <div class="contact-line">
+        <div class="dot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <div><b><a href="mailto:hello@aqhome.kz">hello@aqhome.kz</a></b><span>для корпоративных запросов</span></div>
+      </div>
+    </div>
+
+    <div class="form reveal reveal-d1">
+      <div id="formBody">
+        <h3>Заявка на уборку</h3>
+        <p>Заполните форму — менеджер свяжется с вами и зафиксирует стоимость.</p>
+        <form id="leadForm" novalidate>
+          <div class="field" id="fName">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Как к вам обращаться" autocomplete="name">
+            <span class="err-msg">Пожалуйста, укажите имя</span>
+          </div>
+          <div class="field" id="fPhone">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel">
+            <span class="err-msg">Укажите корректный номер телефона</span>
+          </div>
+          <div class="field" id="fService">
+            <label for="service">Тип уборки</label>
+            <select id="service" name="service">
+              <option value="">Выберите услугу</option>
+              <option>Поддерживающая уборка</option>
+              <option>Генеральная уборка</option>
+              <option>Уборка после ремонта</option>
+              <option>Офис / коммерческое помещение</option>
+            </select>
+            <span class="err-msg">Выберите тип уборки</span>
+          </div>
+          <div class="field">
+            <label for="comment">Комментарий <span style="font-weight:400;color:var(--ink-soft)">(необязательно)</span></label>
+            <textarea id="comment" name="comment" placeholder="Площадь, район, удобное время…"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Отправить заявку</button>
+        </form>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="check">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h3>Заявка отправлена</h3>
+        <p>Спасибо! Менеджер AQ HOME перезвонит вам в течение 15 минут в рабочее время.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="logo">AQ<span>&nbsp;HOME</span></a>
+        <p style="font-size:13px;margin-top:12px;max-width:280px">Премиальный клининг квартир, домов и офисов в Астане с 2020 года.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#services">Услуги</a>
+        <a href="#standards">Стандарты</a>
+        <a href="#calc">Стоимость</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AQ HOME. Все права защищены.</span>
+      <span>ТОО «AQ HOME» · БИН 200140001234</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Header on scroll ---------- */
+  var header = document.getElementById('header');
+  var onScroll = function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('mobile-open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('mobile-open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- Hero wipe reveal ---------- */
+  window.addEventListener('load', function(){
+    document.getElementById('heroPanel').classList.add('wipe');
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* ---------- Calculator ---------- */
+  var MIN_ORDER = 25000;
+  var rate = 600;
+  var range = document.getElementById('areaRange');
+  var areaValue = document.getElementById('areaValue');
+  var priceEl = document.getElementById('calcPrice');
+  var typeButtons = document.querySelectorAll('.calc-type');
+
+  function formatTenge(n){
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₸';
+  }
+  function updateRangeFill(){
+    var pct = (range.value - range.min) / (range.max - range.min) * 100;
+    range.style.setProperty('--fill', pct + '%');
+  }
+  function recalc(){
+    var area = parseInt(range.value, 10);
+    areaValue.textContent = area;
+    var total = Math.max(area * rate, MIN_ORDER);
+    priceEl.textContent = formatTenge(total);
+    updateRangeFill();
+  }
+  typeButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      typeButtons.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      rate = parseInt(btn.dataset.rate, 10);
+      recalc();
+    });
+  });
+  range.addEventListener('input', recalc);
+  recalc();
+
+  /* ---------- Phone mask ---------- */
+  var phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', function(){
+    var d = phoneInput.value.replace(/\D/g, '');
+    if(d.startsWith('8')) d = '7' + d.slice(1);
+    if(!d.startsWith('7')) d = '7' + d;
+    d = d.slice(0, 11);
+    var out = '+7';
+    if(d.length > 1) out += ' (' + d.slice(1, 4);
+    if(d.length >= 4) out += ') ' + d.slice(4, 7);
+    if(d.length >= 7) out += '-' + d.slice(7, 9);
+    if(d.length >= 9) out += '-' + d.slice(9, 11);
+    phoneInput.value = out;
+  });
+
+  /* ---------- Form validation ---------- */
+  var form = document.getElementById('leadForm');
+  var fields = {
+    name: {wrap: document.getElementById('fName'), input: document.getElementById('name'),
+      valid: function(v){ return v.trim().length >= 2; }},
+    phone: {wrap: document.getElementById('fPhone'), input: phoneInput,
+      valid: function(v){ return v.replace(/\D/g, '').length === 11; }},
+    service: {wrap: document.getElementById('fService'), input: document.getElementById('service'),
+      valid: function(v){ return v !== ''; }}
+  };
+
+  Object.keys(fields).forEach(function(key){
+    var f = fields[key];
+    f.input.addEventListener('input', function(){
+      if(f.valid(f.input.value)) f.wrap.classList.remove('error');
+    });
+    f.input.addEventListener('change', function(){
+      if(f.valid(f.input.value)) f.wrap.classList.remove('error');
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true, firstError = null;
+    Object.keys(fields).forEach(function(key){
+      var f = fields[key];
+      var isValid = f.valid(f.input.value);
+      f.wrap.classList.toggle('error', !isValid);
+      if(!isValid){
+        ok = false;
+        if(!firstError) firstError = f.input;
+      }
+    });
+    if(!ok){
+      firstError.focus();
+      return;
+    }
+    /* Здесь подключается реальная отправка: fetch('/api/lead', {...}) */
+    document.getElementById('formBody').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
